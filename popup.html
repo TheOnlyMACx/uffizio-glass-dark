@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uffizio Glass Dark</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="ambient"></div>
+  <main class="glass-shell">
+    <header class="header">
+      <div>
+        <h1>Uffizio Glass</h1>
+        <p class="subtitle">helpdesk.uffizio.com • All Pages</p>
+      </div>
+      <span class="badge" id="statusBadge">ON</span>
+    </header>
+
+    <section class="glass-card row">
+      <div>
+        <div class="label">Pitch Black Mode</div>
+        <div class="hint">iOS 2026 Liquid Glass UI</div>
+      </div>
+      <label class="switch" aria-label="Toggle Pitch Black Glass Mode">
+        <input type="checkbox" id="enabledToggle" />
+        <span class="slider"></span>
+      </label>
+    </section>
+
+    <section class="glass-card">
+      <div class="label">Page Font</div>
+      <div class="hint">Applied consistently across all pages</div>
+
+      <div class="segmented" role="radiogroup" aria-label="Font Mode">
+        <button type="button" class="seg-btn" data-font="default">Default</button>
+        <button type="button" class="seg-btn" data-font="arial">Arial</button>
+        <button type="button" class="seg-btn" data-font="custom">Custom</button>
+      </div>
+
+      <div class="custom-wrap" id="customFontWrap">
+        <input
+          type="text"
+          id="customFontInput"
+          placeholder="e.g. Inter, Verdana, Georgia, Roboto"
+          autocomplete="off"
+        />
+        <button type="button" id="applyFontBtn" class="apply-btn">Apply</button>
+      </div>
+    </section>
+
+    <footer class="footer" id="saveNote">Changes sync automatically to all open tabs.</footer>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

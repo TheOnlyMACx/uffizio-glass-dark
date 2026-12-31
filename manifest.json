@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Uffizio Helpdesk — Pitch Black Liquid Glass",
+  "version": "1.0.0",
+  "description": "Pitch black mode with iOS 2026 Liquid Glass frosted distortion UI and custom font controls for all pages on helpdesk.uffizio.com.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://helpdesk.uffizio.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://helpdesk.uffizio.com/*"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_title": "Uffizio Glass Dark",
+    "default_popup": "popup.html"
+  }
+}

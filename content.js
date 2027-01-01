@@ -448,7 +448,8 @@
       const target = getRealSearchInput();
       if (!target) return null;
       hideOriginalSearchBar(target);
-      const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value")?.set;
+      const desc = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value");
+      const setter = desc ? desc.set : null;
       if (setter) {
         setter.call(target, val);
       } else {
@@ -640,17 +641,20 @@
     );
 
     candidates.forEach((el) => {
-      if (el.id === SVG_ID || el.closest(`#${FLOATING_SEARCH_ID}`)) return;
+      if (!el || el.nodeType !== 1) return;
+      if (el.id === SVG_ID || (el.closest && el.closest(`#${FLOATING_SEARCH_ID}`))) return;
 
       const style = window.getComputedStyle(el);
+      if (!style) return;
 
       // Universally widen centered fixed-max-width layout containers
       if (
+        el.hasAttribute &&
         !el.hasAttribute("data-ug-wide") &&
         (el.tagName === "DIV" || el.tagName === "MAIN" || el.tagName === "SECTION")
       ) {
         const mw = parseFloat(style.maxWidth);
-        if (!Number.isNaN(mw) && mw >= 760 && mw <= 1320 && style.maxWidth.endsWith("px")) {
+        if (!Number.isNaN(mw) && mw >= 760 && mw <= 1320 && style.maxWidth && style.maxWidth.endsWith("px")) {
           el.setAttribute("data-ug-wide", "true");
         }
       }

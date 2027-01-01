@@ -2,7 +2,8 @@
   const DEFAULTS = {
     enabled: true,
     fontMode: "default",
-    customFont: ""
+    customFont: "",
+    widthMode: "original"
   };
 
   const HTML_CLASS = "uffizio-glass-dark";
@@ -10,7 +11,14 @@
   const SVG_ID = "uffizio-liquid-glass-defs";
   const FLOATING_SEARCH_ID = "ug-floating-search";
   const FLOATING_RESULTS_ID = "ug-floating-results";
+  const FLOATING_LANG_ID = "ug-floating-lang";
+  const FLOATING_LANG_MENU_ID = "ug-floating-lang-menu";
+  const SCROLL_CONTROLS_ID = "ug-scroll-controls";
   const OLD_SEARCH_ATTR = "data-ug-old-search";
+  const OLD_LANG_ATTR = "data-ug-old-lang";
+  const TOPIC_STORE_KEY = "ug_topic_articles_v1";
+  const NEW_BADGE_CLASS = "ug-new-badge";
+  let topicBadgeTimer = null;
   let observer = null;
   let scanTimer = null;
   let currentEnabled = true;
@@ -83,9 +91,156 @@
     if (results && results.parentNode) {
       results.parentNode.removeChild(results);
     }
+    const scrollCtrl = document.getElementById(SCROLL_CONTROLS_ID);
+    if (scrollCtrl && scrollCtrl.parentNode) {
+      scrollCtrl.parentNode.removeChild(scrollCtrl);
+    }
+    const langBtn = document.getElementById(FLOATING_LANG_ID);
+    if (langBtn && langBtn.parentNode) {
+      langBtn.parentNode.removeChild(langBtn);
+    }
+    const langMenu = document.getElementById(FLOATING_LANG_MENU_ID);
+    if (langMenu && langMenu.parentNode) {
+      langMenu.parentNode.removeChild(langMenu);
+    }
     document.querySelectorAll(`[${OLD_SEARCH_ATTR}]`).forEach((el) => {
       el.removeAttribute(OLD_SEARCH_ATTR);
     });
+    document.querySelectorAll(`[${OLD_LANG_ATTR}]`).forEach((el) => {
+      el.removeAttribute(OLD_LANG_ATTR);
+    });
+  }
+
+  function injectFloatingLangSwitcher() {
+    if (!currentEnabled || !document.body) return;
+    if (document.getElementById(FLOATING_LANG_ID)) return;
+
+    const langContainers = Array.from(
+      document.querySelectorAll('[class*="lang" i], [class*="language" i]')
+    ).filter((el) => !el.closest(`#${FLOATING_LANG_ID}`) && !el.closest(`#${FLOATING_LANG_MENU_ID}`));
+
+    const ignoredLabels = new Set([
+      "tickets",
+      "knowledge base",
+      "sign out",
+      "customer portal",
+      "www.uffizio.com"
+    ]);
+    const isIgnoredLink = (label, href) => {
+      const lower = label.toLowerCase();
+      if (ignoredLabels.has(lower)) return true;
+      if (/\/tickets\b|\/knowledge\/?$|\/_hcms\/mem\/logout/i.test(href)) return true;
+      return false;
+    };
+
+    const items = [];
+    const seen = new Set();
+    langContainers.forEach((container) => {
+      container.querySelectorAll("a[href]").forEach((a) => {
+        const label = (a.textContent || "").trim();
+        const href = a.href;
+        if (!label || !href || href.startsWith("javascript:")) return;
+        if (isIgnoredLink(label, href)) return;
+        const key = `${label}|${href}`;
+        if (seen.has(key)) return;
+        seen.add(key);
+        items.push({ label, href });
+      });
+    });
+
+    // Always include an English option to easily switch back
+    const hasEnglish = items.some((it) => /^english\b/i.test(it.label));
+    if (!hasEnglish) {
+      const strippedPath = window.location.pathname.replace(/^\/[a-z]{2}(?:-[a-z]{2})?(?=\/|$)/i, "") || "/knowledge";
+      items.unshift({
+        label: "English",
+        href: `${window.location.origin}${strippedPath}${window.location.search}`
+      });
+    }
+
+    if (!items.length) return;
+
+    // Only hide dedicated language switchers (don't hide a header that contains nav links)
+    langContainers.forEach((el) => {
+      const parentLang = el.parentElement && el.parentElement.closest('[class*="lang" i], [class*="language" i]');
+      if (parentLang) return;
+      const hasNavLinks = Array.from(el.querySelectorAll("a[href]")).some((a) =>
+        isIgnoredLink((a.textContent || "").trim(), a.href)
+      );
+      if (!hasNavLinks) {
+        el.setAttribute(OLD_LANG_ATTR, "true");
+      }
+    });
+
+    const menu = document.createElement("div");
+    menu.id = FLOATING_LANG_MENU_ID;
+    menu.setAttribute("role", "menu");
+    items.forEach(({ label, href }) => {
+      const link = document.createElement("a");
+      link.href = href;
+      link.className = "ug-float-lang-item";
+      link.textContent = label;
+      menu.appendChild(link);
+    });
+    document.body.appendChild(menu);
+
+    const btn = document.createElement("button");
+    btn.id = FLOATING_LANG_ID;
+    btn.type = "button";
+    btn.setAttribute("aria-label", "Change language");
+    btn.setAttribute("title", "Language");
+    btn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`;
+
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const isOpen = menu.classList.toggle("visible");
+      if (isOpen) {
+        const rect = btn.getBoundingClientRect();
+        menu.style.left = `${Math.max(12, rect.left)}px`;
+        menu.style.bottom = `${window.innerHeight - rect.top + 10}px`;
+      }
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(`#${FLOATING_LANG_ID}`) && !e.target.closest(`#${FLOATING_LANG_MENU_ID}`)) {
+        menu.classList.remove("visible");
+      }
+    });
+
+    document.body.appendChild(btn);
+  }
+
+  function injectScrollControls() {
+    if (!currentEnabled || !document.body) return;
+    if (document.getElementById(SCROLL_CONTROLS_ID)) return;
+
+    const wrap = document.createElement("div");
+    wrap.id = SCROLL_CONTROLS_ID;
+    wrap.innerHTML = `
+      <button type="button" class="ug-scroll-btn" data-dir="top" aria-label="Scroll to top" title="Scroll to top">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 19V5"></path>
+          <path d="m5 12 7-7 7 7"></path>
+        </svg>
+      </button>
+      <button type="button" class="ug-scroll-btn" data-dir="bottom" aria-label="Scroll to bottom" title="Scroll to bottom">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 5v14"></path>
+          <path d="m19 12-7 7-7-7"></path>
+        </svg>
+      </button>
+    `;
+
+    wrap.querySelector('[data-dir="top"]').addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    wrap.querySelector('[data-dir="bottom"]').addEventListener("click", () => {
+      window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" });
+    });
+
+    document.body.appendChild(wrap);
   }
 
   function clearNormalizedSurfaces() {
@@ -98,7 +253,29 @@
   function getRealSearchInput() {
     const inputs = Array.from(
       document.querySelectorAll(
-        'input[placeholder*="Search for answers" i], input[type="search"], input[placeholder*="Search" i]'
+        [
+          'input[type="search"]',
+          'input[name="term"]',
+          'input[name="q"]',
+          'input[name="query"]',
+          'input[name*="search" i]',
+          'input[id*="search" i]',
+          'input[class*="search" i]',
+          '[role="search"] input',
+          'form[action*="search" i] input[type="text"]',
+          '.search input',
+          '.search-box input',
+          '.search-bar input',
+          '.search-wrapper input',
+          '.search-container input',
+          '.kb-search input',
+          'input[placeholder*="Search" i]',
+          'input[placeholder*="Cari" i]',
+          'input[placeholder*="Buscar" i]',
+          'input[placeholder*="Rechercher" i]',
+          'input[placeholder*="Suche" i]',
+          'input[placeholder*="Pesquisar" i]'
+        ].join(", ")
       )
     );
     return inputs.find((el) => !el.closest(`#${FLOATING_SEARCH_ID}`)) || null;
@@ -272,8 +449,29 @@
       }
     });
 
+    document.addEventListener(
+      "keydown",
+      (e) => {
+        if (!currentEnabled) return;
+        if (e.ctrlKey && !e.altKey && !e.metaKey && e.code === "Space") {
+          e.preventDefault();
+          e.stopPropagation();
+          floatInput.focus({ preventScroll: true });
+          floatInput.select();
+          if (floatInput.value.trim()) {
+            syncDropdownResults(resultsEl, floatInput.value);
+          }
+        }
+      },
+      true
+    );
+
     dock.addEventListener("submit", (e) => {
       e.preventDefault();
+      if (!floatInput.value.trim()) {
+        floatInput.focus({ preventScroll: true });
+        return;
+      }
       const target = syncToReal(floatInput.value);
       if (!target) return;
 
@@ -294,19 +492,124 @@
     document.body.appendChild(dock);
   }
 
+  function normalizeTopicUrl(href) {
+    try {
+      const u = new URL(href, window.location.origin);
+      return u.origin + u.pathname.replace(/\/+$/, "");
+    } catch {
+      return href || "";
+    }
+  }
+
+  function updateTopicNewBadges() {
+    if (!currentEnabled || !document.body) return;
+    if (!chrome || !chrome.storage || !chrome.storage.local) return;
+
+    const sidebarItems = Array.from(document.querySelectorAll("aside li, .sidebar li"));
+    if (!sidebarItems.length) return;
+
+    chrome.storage.local.get({ [TOPIC_STORE_KEY]: {} }, (res) => {
+      const store = res[TOPIC_STORE_KEY] || {};
+      let changed = false;
+
+      sidebarItems.forEach((li) => {
+        const topicLink = li.querySelector(":scope > a[href]");
+        if (!topicLink) return;
+        const topicKey = normalizeTopicUrl(topicLink.href);
+        if (!topicKey) return;
+
+        // Collect nested article links inside this topic
+        const childLinks = Array.from(li.querySelectorAll("ul a[href]"))
+          .map((a) => normalizeTopicUrl(a.href))
+          .filter((u) => u && u !== topicKey);
+
+        if (childLinks.length > 0) {
+          const entry = store[topicKey];
+          if (!entry) {
+            store[topicKey] = {
+              known: Array.from(new Set(childLinks)),
+              hasNew: false,
+              updatedAt: Date.now()
+            };
+            changed = true;
+          } else {
+            const knownSet = new Set(entry.known || []);
+            const newlyFound = childLinks.filter((u) => !knownSet.has(u));
+            if (newlyFound.length > 0) {
+              newlyFound.forEach((u) => knownSet.add(u));
+              entry.known = Array.from(knownSet);
+              entry.hasNew = true;
+              entry.updatedAt = Date.now();
+              changed = true;
+            }
+          }
+        }
+
+        // Clear NEW* badge when user clicks into the topic
+        if (!topicLink.dataset.ugBadgeBound) {
+          topicLink.dataset.ugBadgeBound = "true";
+          topicLink.addEventListener("click", () => {
+            if (store[topicKey] && store[topicKey].hasNew) {
+              store[topicKey].hasNew = false;
+              chrome.storage.local.set({ [TOPIC_STORE_KEY]: store });
+              const badge = topicLink.querySelector(`.${NEW_BADGE_CLASS}`);
+              if (badge) badge.remove();
+            }
+          });
+        }
+
+        // Render or remove the flashing NEW* badge
+        const existingBadge = topicLink.querySelector(`.${NEW_BADGE_CLASS}`);
+        const shouldShow = Boolean(store[topicKey] && store[topicKey].hasNew);
+        if (shouldShow && !existingBadge) {
+          const badge = document.createElement("span");
+          badge.className = NEW_BADGE_CLASS;
+          badge.textContent = "NEW*";
+          topicLink.appendChild(badge);
+        } else if (!shouldShow && existingBadge) {
+          existingBadge.remove();
+        }
+      });
+
+      if (changed) {
+        chrome.storage.local.set({ [TOPIC_STORE_KEY]: store });
+      }
+    });
+  }
+
+  function scheduleTopicBadgeCheck() {
+    if (topicBadgeTimer) clearTimeout(topicBadgeTimer);
+    topicBadgeTimer = setTimeout(updateTopicNewBadges, 250);
+  }
+
   function normalizeLightSurfaces() {
     if (!currentEnabled || !document.body) return;
     injectFloatingSearch();
+    injectFloatingLangSwitcher();
+    injectScrollControls();
+    scheduleTopicBadgeCheck();
 
     const candidates = document.querySelectorAll(
       "div, section, header, nav, aside, main, p, blockquote, td, th, tr, ul, ol, li, span, a, button"
     );
 
     candidates.forEach((el) => {
-      if (el.hasAttribute("data-ug-surface")) return;
       if (el.id === SVG_ID || el.closest(`#${FLOATING_SEARCH_ID}`)) return;
 
       const style = window.getComputedStyle(el);
+
+      // Universally widen centered fixed-max-width layout containers
+      if (
+        !el.hasAttribute("data-ug-wide") &&
+        (el.tagName === "DIV" || el.tagName === "MAIN" || el.tagName === "SECTION")
+      ) {
+        const mw = parseFloat(style.maxWidth);
+        if (!Number.isNaN(mw) && mw >= 760 && mw <= 1320 && style.maxWidth.endsWith("px")) {
+          el.setAttribute("data-ug-wide", "true");
+        }
+      }
+
+      if (el.hasAttribute("data-ug-surface")) return;
       const bg = parseRgb(style.backgroundColor);
       if (!bg || bg.a < 0.18) return;
 
@@ -374,11 +677,13 @@
 
     if (currentEnabled) {
       root.classList.add(HTML_CLASS);
+      root.setAttribute("data-ug-width", settings.widthMode || "original");
       injectLiquidGlassSvg();
       normalizeLightSurfaces();
       startObserver();
     } else {
       root.classList.remove(HTML_CLASS);
+      root.removeAttribute("data-ug-width");
       stopObserver();
       clearNormalizedSurfaces();
     }

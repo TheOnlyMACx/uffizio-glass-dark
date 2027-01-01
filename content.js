@@ -1,18 +1,21 @@
 (() => {
   const DEFAULTS = {
     enabled: true,
+    themeMode: "dark",
     fontMode: "default",
     customFont: "",
     widthMode: "original"
   };
 
   const HTML_CLASS = "uffizio-glass-dark";
+  const LIGHT_CLASS = "uffizio-glass-light";
   const FONT_CLASS = "uffizio-custom-font";
   const SVG_ID = "uffizio-liquid-glass-defs";
   const FLOATING_SEARCH_ID = "ug-floating-search";
   const FLOATING_RESULTS_ID = "ug-floating-results";
   const FLOATING_LANG_ID = "ug-floating-lang";
   const FLOATING_LANG_MENU_ID = "ug-floating-lang-menu";
+  const FLOATING_THEME_ID = "ug-floating-theme";
   const SCROLL_CONTROLS_ID = "ug-scroll-controls";
   const OLD_SEARCH_ATTR = "data-ug-old-search";
   const OLD_LANG_ATTR = "data-ug-old-lang";
@@ -103,6 +106,10 @@
     if (langMenu && langMenu.parentNode) {
       langMenu.parentNode.removeChild(langMenu);
     }
+    const themeBtn = document.getElementById(FLOATING_THEME_ID);
+    if (themeBtn && themeBtn.parentNode) {
+      themeBtn.parentNode.removeChild(themeBtn);
+    }
     document.querySelectorAll(`[${OLD_SEARCH_ATTR}]`).forEach((el) => {
       el.removeAttribute(OLD_SEARCH_ATTR);
     });
@@ -160,16 +167,29 @@
 
     if (!items.length) return;
 
-    // Only hide dedicated language switchers (don't hide a header that contains nav links)
+    // Hide the original top language switcher elements without hiding header nav links
     langContainers.forEach((el) => {
-      const parentLang = el.parentElement && el.parentElement.closest('[class*="lang" i], [class*="language" i]');
-      if (parentLang) return;
       const hasNavLinks = Array.from(el.querySelectorAll("a[href]")).some((a) =>
         isIgnoredLink((a.textContent || "").trim(), a.href)
       );
       if (!hasNavLinks) {
         el.setAttribute(OLD_LANG_ATTR, "true");
+        return;
       }
+      // Container also holds nav links: hide only the nested language switcher/links
+      el.querySelectorAll("a[href]").forEach((a) => {
+        if (!isIgnoredLink((a.textContent || "").trim(), a.href)) {
+          const itemWrap = a.closest("li");
+          if (itemWrap && !Array.from(itemWrap.querySelectorAll("a[href]")).some((x) => isIgnoredLink((x.textContent || "").trim(), x.href))) {
+            itemWrap.setAttribute(OLD_LANG_ATTR, "true");
+          } else {
+            a.setAttribute(OLD_LANG_ATTR, "true");
+          }
+        }
+      });
+      el.querySelectorAll('[class*="lang_switcher" i], [class*="language-switcher" i], [class*="lang-switcher" i], [class*="globe" i]').forEach((sw) => {
+        sw.setAttribute(OLD_LANG_ATTR, "true");
+      });
     });
 
     const menu = document.createElement("div");
@@ -241,6 +261,31 @@
     });
 
     document.body.appendChild(wrap);
+  }
+
+  function injectThemeToggleButton() {
+    if (!currentEnabled || !document.body) return;
+    let btn = document.getElementById(FLOATING_THEME_ID);
+    const isLight = document.documentElement.classList.contains(LIGHT_CLASS);
+    const sunSvg = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`;
+    const moonSvg = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`;
+
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.id = FLOATING_THEME_ID;
+      btn.type = "button";
+      btn.setAttribute("aria-label", "Toggle dark/light theme");
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const nextMode = document.documentElement.classList.contains(LIGHT_CLASS) ? "dark" : "light";
+        chrome.storage.sync.set({ themeMode: nextMode });
+      });
+      document.body.appendChild(btn);
+    }
+
+    btn.innerHTML = isLight ? moonSvg : sunSvg;
+    btn.setAttribute("title", isLight ? "Switch to Dark Theme" : "Switch to Light Theme");
   }
 
   function clearNormalizedSurfaces() {
@@ -586,6 +631,7 @@
     if (!currentEnabled || !document.body) return;
     injectFloatingSearch();
     injectFloatingLangSwitcher();
+    injectThemeToggleButton();
     injectScrollControls();
     scheduleTopicBadgeCheck();
 
@@ -677,12 +723,14 @@
 
     if (currentEnabled) {
       root.classList.add(HTML_CLASS);
+      root.classList.toggle(LIGHT_CLASS, settings.themeMode === "light");
       root.setAttribute("data-ug-width", settings.widthMode || "original");
       injectLiquidGlassSvg();
       normalizeLightSurfaces();
       startObserver();
     } else {
       root.classList.remove(HTML_CLASS);
+      root.classList.remove(LIGHT_CLASS);
       root.removeAttribute("data-ug-width");
       stopObserver();
       clearNormalizedSurfaces();

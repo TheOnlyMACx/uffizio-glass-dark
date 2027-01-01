@@ -1005,3 +1005,203 @@ html.uffizio-glass-dark .footer a[href*="/_hcms/mem/logout"] {
 html.uffizio-glass-dark img {
   border-radius: 12px;
 }
+
+/* ---------- Floating Theme Toggle Button (Right Side of Search Bar) ---------- */
+html.uffizio-glass-dark #ug-floating-theme {
+  position: fixed !important;
+  bottom: 24px !important;
+  left: min(calc(100vw - 122px), calc(50% + 340px + 12px)) !important;
+  width: 50px !important;
+  height: 50px !important;
+  min-width: 50px !important;
+  min-height: 50px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 2147483000 !important;
+  background: rgba(14, 14, 18, 0.92) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(185%) !important;
+  backdrop-filter: blur(26px) saturate(185%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  color: #f5f5f7 !important;
+  cursor: pointer !important;
+  box-shadow:
+    0 18px 46px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease !important;
+}
+
+html.uffizio-glass-dark #ug-floating-theme:hover {
+  background: rgba(59, 130, 246, 0.28) !important;
+  border-color: rgba(96, 165, 250, 0.72) !important;
+  color: #ffffff !important;
+  transform: none !important;
+}
+
+/* ==========================================================================
+   Light Liquid Glass Theme (same elements & layout as Dark Mode)
+   ========================================================================== */
+:root.uffizio-glass-dark.uffizio-glass-light {
+  color-scheme: light !important;
+  --ug-bg-pitch: #f4f6fa;
+  --ug-bg-ambient: #f4f6fa;
+  --ug-glass-bg: rgba(255, 255, 255, 0.82);
+  --ug-glass-bg-strong: rgba(255, 255, 255, 0.94);
+  --ug-glass-border: rgba(15, 23, 42, 0.12);
+  --ug-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(15, 23, 42, 0.04);
+  --ug-text-primary: #0f172a;
+  --ug-text-secondary: #334155;
+  --ug-text-muted: #64748b;
+  --ug-accent: #2563eb;
+  --ug-accent-hover: #1d4ed8;
+}
+
+html.uffizio-glass-dark.uffizio-glass-light h1,
+html.uffizio-glass-dark.uffizio-glass-light h2,
+html.uffizio-glass-dark.uffizio-glass-light h3,
+html.uffizio-glass-dark.uffizio-glass-light h4,
+html.uffizio-glass-dark.uffizio-glass-light h5,
+html.uffizio-glass-dark.uffizio-glass-light h6,
+html.uffizio-glass-dark.uffizio-glass-light strong,
+html.uffizio-glass-dark.uffizio-glass-light b {
+  color: #0f172a !important;
+}
+
+html.uffizio-glass-dark.uffizio-glass-light header,
+html.uffizio-glass-dark.uffizio-glass-light .topbar,
+html.uffizio-glass-dark.uffizio-glass-light .header,
+html.uffizio-glass-dark.uffizio-glass-light .site-header,
+html.uffizio-glass-dark.uffizio-glass-light [role="banner"],
+html.uffizio-glass-dark.uffizio-glass-light [data-ug-surface="header"],
+html.uffizio-glass-dark.uffizio-glass-light [data-ug-surface="banner"] {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border-color: rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06) !important;
+  color: #0f172a !important;
+}
+
+html.uffizio-glass-dark.uffizio-glass-light aside,
+html.uffizio-glass-dark.uffizio-glass-light .sidebar,
+html.uffizio-glass-dark.uffizio-glass-light article,
+html.uffizio-glass-dark.uffizio-glass-light .card,
+html.uffizio-glass-dark.uffizio-glass-light .panel,
+html.uffizio-glass-dark.uffizio-glass-light .kb-article,
+html.uffizio-glass-dark.uffizio-glass-light .article-body,
+html.uffizio-glass-dark.uffizio-glass-light .article-content,
+html.uffizio-glass-dark.uffizio-glass-light .knowledge-content {
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+}
+
+html.uffizio-glass-dark.uffizio-glass-light img[src*="logo" i],
+html.uffizio-glass-dark.uffizio-glass-light img[alt*="uffizio" i],
+html.uffizio-glass-dark.uffizio-glass-light header img,
+html.uffizio-glass-dark.uffizio-glass-light .navbar-brand img {
+  filter: brightness(0) saturate(100%) invert(27%) sepia(93%) saturate(2274%) hue-rotate(213deg) brightness(96%) contrast(96%) !important;
+}
+
+html.uffizio-glass-dark.uffizio-glass-light nav a,
+html.uffizio-glass-dark.uffizio-glass-light .navbar a {
+  color: #1e293b !important;
+}
+
+html.uffizio-glass-dark.uffizio-glass-light nav a:hover,
+html.uffizio-glass-dark.uffizio-glass-light .navbar a:hover {
+  background: rgba(15, 23, 42, 0.08) !important;
+  color: #0f172a !important;
+}
+
+html.uffizio-glass-dark.uffizio-glass-light #ug-floating-search,
+html.uffizio-glass-dark.uffizio-glass-light #ug-floating-lang,
+html.uffizio-glass-dark.uffizio-glass-light #ug-floating-theme,
+html.uffizio-glass-dark.uffizio-glass-light #ug-scroll-controls .ug-scroll-btn {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+  color: #0f172a !important;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+
+html.uffizio-glass-dark.uffizio-glass-light #ug-floating-search .ug-float-input {
+  color: #0f172a !important;
+}
+
+html.uffizio-glass-dark.uffizio-glass-light #ug-floating-search .ug-float-input::placeholder {
+  color: rgba(15, 23, 42, 0.5) !important;
+}
+
+html.uffizio-glass-dark.uffizio-glass-light #ug-floating-results,
+html.uffizio-glass-dark.uffizio-glass-light #ug-floating-lang-menu {
+  background: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+  box-shadow: 0 18px 46px rgba(15, 23, 42, 0.16) !important;
+}
+
+html.uffizio-glass-dark.uffizio-glass-light #ug-floating-results .ug-float-result-item,
+html.uffizio-glass-dark.uffizio-glass-light #ug-floating-results .ug-float-result-title,
+html.uffizio-glass-dark.uffizio-glass-light #ug-floating-lang-menu .ug-float-lang-item {
+  color: #0f172a !important;
+}
+
+html.uffizio-glass-dark.uffizio-glass-light #ug-floating-results .ug-float-result-sub {
+  color: #64748b !important;
+}
+
+html.uffizio-glass-dark.uffizio-glass-light #ug-floating-results .ug-float-result-item:hover,
+html.uffizio-glass-dark.uffizio-glass-light #ug-floating-lang-menu .ug-float-lang-item:hover {
+  background: rgba(15, 23, 42, 0.08) !important;
+  color: #0f172a !important;
+}
+
+html.uffizio-glass-dark.uffizio-glass-light button,
+html.uffizio-glass-dark.uffizio-glass-light .btn {
+  background: rgba(15, 23, 42, 0.06) !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+  color: #0f172a !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+}
+
+html.uffizio-glass-dark.uffizio-glass-light aside li:hover,
+html.uffizio-glass-dark.uffizio-glass-light .sidebar li:hover,
+html.uffizio-glass-dark.uffizio-glass-light aside li:hover > a,
+html.uffizio-glass-dark.uffizio-glass-light .sidebar li:hover > a {
+  background: rgba(37, 99, 235, 0.1) !important;
+  color: #1d4ed8 !important;
+  text-decoration: none !important;
+}
+
+html.uffizio-glass-dark.uffizio-glass-light aside li:hover > button,
+html.uffizio-glass-dark.uffizio-glass-light .sidebar li:hover > button,
+html.uffizio-glass-dark.uffizio-glass-light aside button:hover,
+html.uffizio-glass-dark.uffizio-glass-light .sidebar button:hover {
+  background: rgba(37, 99, 235, 0.16) !important;
+  border-color: rgba(37, 99, 235, 0.45) !important;
+}
+
+html.uffizio-glass-dark.uffizio-glass-light aside button::before,
+html.uffizio-glass-dark.uffizio-glass-light .sidebar button::before,
+html.uffizio-glass-dark.uffizio-glass-light [role="navigation"] button::before {
+  border-color: rgba(15, 23, 42, 0.72) !important;
+}
+
+html.uffizio-glass-dark.uffizio-glass-light aside li:hover > button::before,
+html.uffizio-glass-dark.uffizio-glass-light .sidebar li:hover > button::before,
+html.uffizio-glass-dark.uffizio-glass-light aside button:hover::before,
+html.uffizio-glass-dark.uffizio-glass-light .sidebar button:hover::before {
+  border-color: #1d4ed8 !important;
+}
+
+html.uffizio-glass-dark.uffizio-glass-light .ug-new-badge {
+  background: rgba(37, 99, 235, 0.14) !important;
+  border-color: rgba(37, 99, 235, 0.65) !important;
+  color: #1d4ed8 !important;
+}
+
+html.uffizio-glass-dark.uffizio-glass-light ::-webkit-scrollbar-track {
+  background: #f4f6fa;
+}
+
+html.uffizio-glass-dark.uffizio-glass-light ::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.22);
+  border-color: #f4f6fa;
+}

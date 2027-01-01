@@ -2,6 +2,10 @@
 
 A Chrome/Edge/Brave Manifest V3 extension that applies a **Pitch Black (`#000000`) iOS 2026 Liquid Glass** theme and font overrides consistently across **all pages** on `https://helpdesk.uffizio.com/*`.
 
+## Preview
+
+![Uffizio Helpdesk Liquid Glass Dock Controls — Language Menu, Floating Search Bar, and Scroll Top/Bottom Buttons](./dock-preview.jpg)
+
 ## Features
 - **Pitch Black Mode ON/OFF**: Toggle instantly between pitch black Liquid Glass mode and the original light mode.
 - **iOS 2026 Liquid Glass UI**: Translucent glass panels with `backdrop-filter` blur, saturation, specular highlights, and an SVG liquid-glass refraction/distortion filter (`#uffizio-liquid-refract`).

@@ -1161,6 +1161,41 @@ html.uffizio-glass-dark.uffizio-glass-light .btn {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
 }
 
+html.uffizio-glass-dark.uffizio-glass-light aside li:has(> button[aria-expanded="true"]),
+html.uffizio-glass-dark.uffizio-glass-light .sidebar li:has(> button[aria-expanded="true"]),
+html.uffizio-glass-dark.uffizio-glass-light aside li.active,
+html.uffizio-glass-dark.uffizio-glass-light .sidebar li.active,
+html.uffizio-glass-dark.uffizio-glass-light aside li.open,
+html.uffizio-glass-dark.uffizio-glass-light .sidebar li.open {
+  background: rgba(37, 99, 235, 0.09) !important;
+  border-radius: 10px !important;
+}
+
+html.uffizio-glass-dark.uffizio-glass-light aside li:has(> button[aria-expanded="true"]) > button,
+html.uffizio-glass-dark.uffizio-glass-light .sidebar li:has(> button[aria-expanded="true"]) > button {
+  background: rgba(37, 99, 235, 0.14) !important;
+  border-color: rgba(37, 99, 235, 0.35) !important;
+}
+
+html.uffizio-glass-dark.uffizio-glass-light aside li:has(> button[aria-expanded="true"]) > button::before,
+html.uffizio-glass-dark.uffizio-glass-light .sidebar li:has(> button[aria-expanded="true"]) > button::before {
+  border-color: #1d4ed8 !important;
+}
+
+html.uffizio-glass-dark.uffizio-glass-light aside a[aria-current="page"],
+html.uffizio-glass-dark.uffizio-glass-light .sidebar a[aria-current="page"],
+html.uffizio-glass-dark.uffizio-glass-light aside a.active,
+html.uffizio-glass-dark.uffizio-glass-light .sidebar a.active {
+  color: #1d4ed8 !important;
+  font-weight: 600 !important;
+}
+
+html.uffizio-glass-dark aside li:has(> button[aria-expanded="true"]),
+html.uffizio-glass-dark .sidebar li:has(> button[aria-expanded="true"]) {
+  background: rgba(59, 130, 246, 0.1) !important;
+  border-radius: 10px !important;
+}
+
 html.uffizio-glass-dark.uffizio-glass-light aside li:hover,
 html.uffizio-glass-dark.uffizio-glass-light .sidebar li:hover,
 html.uffizio-glass-dark.uffizio-glass-light aside li:hover > a,
@@ -1189,6 +1224,37 @@ html.uffizio-glass-dark.uffizio-glass-light .sidebar li:hover > button::before,
 html.uffizio-glass-dark.uffizio-glass-light aside button:hover::before,
 html.uffizio-glass-dark.uffizio-glass-light .sidebar button:hover::before {
   border-color: #1d4ed8 !important;
+}
+
+html.uffizio-glass-dark.uffizio-glass-light [data-ug-surface="callout"],
+html.uffizio-glass-dark.uffizio-glass-light .note,
+html.uffizio-glass-dark.uffizio-glass-light .callout,
+html.uffizio-glass-dark.uffizio-glass-light .alert,
+html.uffizio-glass-dark.uffizio-glass-light .notice,
+html.uffizio-glass-dark.uffizio-glass-light .warning,
+html.uffizio-glass-dark.uffizio-glass-light .info,
+html.uffizio-glass-dark.uffizio-glass-light blockquote {
+  background: rgba(249, 115, 22, 0.08) !important;
+  border-color: rgba(249, 115, 22, 0.3) !important;
+  border-left: 4px solid #f97316 !important;
+  color: #1e293b !important;
+}
+
+html.uffizio-glass-dark.uffizio-glass-light [data-ug-surface="callout"] *,
+html.uffizio-glass-dark.uffizio-glass-light .note *,
+html.uffizio-glass-dark.uffizio-glass-light .callout *,
+html.uffizio-glass-dark.uffizio-glass-light .alert *,
+html.uffizio-glass-dark.uffizio-glass-light .notice *,
+html.uffizio-glass-dark.uffizio-glass-light .warning *,
+html.uffizio-glass-dark.uffizio-glass-light blockquote * {
+  color: #1e293b !important;
+}
+
+html.uffizio-glass-dark.uffizio-glass-light [data-ug-surface="callout"] strong,
+html.uffizio-glass-dark.uffizio-glass-light [data-ug-surface="callout"] b,
+html.uffizio-glass-dark.uffizio-glass-light .note strong,
+html.uffizio-glass-dark.uffizio-glass-light .callout strong {
+  color: #c2410c !important;
 }
 
 html.uffizio-glass-dark.uffizio-glass-light .ug-new-badge {

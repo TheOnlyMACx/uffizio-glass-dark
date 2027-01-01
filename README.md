@@ -1,6 +1,6 @@
 # Uffizio Helpdesk — Pitch Black Liquid Glass Extension
 
-A Chrome/Edge/Brave Manifest V3 extension that applies a **Pitch Black (`#000000`) iOS 2026 Liquid Glass** theme and font overrides consistently across **all pages** on `https://helpdesk.uffizio.com/*`.
+A Chrome/Edge/Brave Manifest V3 extension that applies a **Pitch Black (`#000000`) iOS 2026 Liquid Glass** theme and font overrides consistently across **`https://helpdesk.uffizio.com/knowledge`** (works only on [`https://helpdesk.uffizio.com/knowledge`](https://helpdesk.uffizio.com/knowledge)).
 
 ## Preview
 
